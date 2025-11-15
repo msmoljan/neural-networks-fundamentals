@@ -88,6 +88,28 @@ class TestNeuron(unittest.TestCase):
         expected_derivative = 0.2 * (1.0 - 0.2)
         self.assertAlmostEqual(derivative, expected_derivative)
 
+    def test_compute_gradients(self):
+        weights = [0.5, 0.3]
+        bias = 0.0
+        neuron = Neuron(weights, bias)
+
+        inputs = [1.0, 1.0]
+        target = 1.0
+        prediction = 0.689
+
+        weight_gradients, bias_gradient = neuron.compute_gradients(inputs, target, prediction)
+
+        sigmoid_deriv = prediction * (1.0 - prediction)
+        loss_deriv = -2.0 * (target - prediction)
+        delta = loss_deriv * sigmoid_deriv
+
+        expected_weight_gradients = [delta * 1.0, delta * 1.0]
+        expected_bias_gradient = delta
+
+        self.assertAlmostEqual(weight_gradients[0], expected_weight_gradients[0], places=5)
+        self.assertAlmostEqual(weight_gradients[1], expected_weight_gradients[1], places=5)
+        self.assertAlmostEqual(bias_gradient, expected_bias_gradient, places=5)
+
 
 if __name__ == '__main__':
     unittest.main()

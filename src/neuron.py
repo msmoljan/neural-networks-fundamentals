@@ -20,3 +20,13 @@ class Neuron:
 
     def sigmoid_derivative(self, sigmoid_output):
         return sigmoid_output * (1.0 - sigmoid_output)
+
+    def compute_gradients(self, inputs, target, prediction):
+        loss_derivative = -2.0 * (target - prediction)
+        sigmoid_derivative_value = self.sigmoid_derivative(prediction)
+        delta = loss_derivative * sigmoid_derivative_value
+
+        weight_gradients = [delta * input_value for input_value in inputs]
+        bias_gradient = delta
+
+        return weight_gradients, bias_gradient
