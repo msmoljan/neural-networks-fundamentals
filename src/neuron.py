@@ -19,4 +19,4 @@ class Neuron:
         return 1.0 / (1.0 + math.exp(-value))
 
     def sigmoid_derivative(self, sigmoid_output):
-        return 0.25
+        return sigmoid_output * (1.0 - sigmoid_output)
