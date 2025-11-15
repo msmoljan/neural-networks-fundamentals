@@ -1,6 +1,6 @@
 import unittest
 import math
-from src.neuron import Neuron
+from neuron import Neuron
 
 
 class TestNeuron(unittest.TestCase):
