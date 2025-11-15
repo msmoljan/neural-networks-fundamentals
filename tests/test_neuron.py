@@ -128,6 +128,26 @@ class TestNeuron(unittest.TestCase):
         self.assertAlmostEqual(neuron.weights[1], expected_weights[1])
         self.assertAlmostEqual(neuron.bias, expected_bias)
 
+    def test_train_on_and_gate(self):
+        weights = [0.5, 0.3]
+        bias = -0.2
+        neuron = Neuron(weights, bias)
+
+        training_data = [
+            ([0.0, 0.0], 0.0),
+            ([0.0, 1.0], 0.0),
+            ([1.0, 0.0], 0.0),
+            ([1.0, 1.0], 1.0)
+        ]
+        learning_rate = 0.5
+        epochs = 1000
+
+        neuron.train(training_data, learning_rate, epochs)
+
+        for inputs, target in training_data:
+            prediction = neuron.forward(inputs, activation=True)
+            self.assertAlmostEqual(prediction, target, delta=0.1)
+
 
 if __name__ == '__main__':
     unittest.main()

@@ -34,3 +34,10 @@ class Neuron:
     def update_weights(self, weight_gradients, bias_gradient, learning_rate):
         self.weights = [weight - learning_rate * gradient for weight, gradient in zip(self.weights, weight_gradients)]
         self.bias = self.bias - learning_rate * bias_gradient
+
+    def train(self, training_data, learning_rate, epochs):
+        for epoch in range(epochs):
+            for inputs, target in training_data:
+                prediction = self.forward(inputs, activation=True)
+                weight_gradients, bias_gradient = self.compute_gradients(inputs, target, prediction)
+                self.update_weights(weight_gradients, bias_gradient, learning_rate)
