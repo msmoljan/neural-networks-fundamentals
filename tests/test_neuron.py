@@ -52,6 +52,18 @@ class TestNeuron(unittest.TestCase):
         expected_output = 1.0 / (1.0 + math.exp(-(-2.0)))
         self.assertAlmostEqual(output, expected_output)
 
+    def test_sigmoid_derivative(self):
+        weights = [1.0]
+        bias = 0.0
+        neuron = Neuron(weights, bias)
+
+        sigmoid_output = 0.5
+
+        derivative = neuron.sigmoid_derivative(sigmoid_output)
+
+        expected_derivative = 0.5 * (1.0 - 0.5)
+        self.assertAlmostEqual(derivative, expected_derivative)
+
 
 if __name__ == '__main__':
     unittest.main()
