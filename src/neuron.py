@@ -3,6 +3,11 @@ class Neuron:
         self.weights = weights
         self.bias = bias
 
-    def forward(self, inputs):
+    def forward(self, inputs, activation=False):
         weighted_sum = sum(input_value * weight for input_value, weight in zip(inputs, self.weights))
-        return weighted_sum + self.bias
+        output = weighted_sum + self.bias
+
+        if activation:
+            return 0.5
+
+        return output

@@ -1,4 +1,5 @@
 import unittest
+import math
 from src.neuron import Neuron
 
 
@@ -13,6 +14,18 @@ class TestNeuron(unittest.TestCase):
         output = neuron.forward(inputs)
 
         expected_output = 1.0 * 0.5 + 2.0 * 0.3 + 0.1
+        self.assertAlmostEqual(output, expected_output)
+
+    def test_forward_pass_with_activation_applies_sigmoid(self):
+        weights = [0.5, 0.3]
+        bias = 0.0
+        neuron = Neuron(weights, bias)
+
+        inputs = [0.0, 0.0]
+
+        output = neuron.forward(inputs, activation=True)
+
+        expected_output = 1.0 / (1.0 + math.exp(-0.0))
         self.assertAlmostEqual(output, expected_output)
 
 
