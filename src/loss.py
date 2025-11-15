@@ -1,3 +1,3 @@
 def mean_squared_error(predictions, targets):
-    error = targets[0] - predictions[0]
-    return error ** 2
+    squared_errors = [(target - prediction) ** 2 for prediction, target in zip(predictions, targets)]
+    return sum(squared_errors) / len(squared_errors)
