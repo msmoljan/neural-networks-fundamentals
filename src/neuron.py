@@ -1,3 +1,6 @@
+import math
+
+
 class Neuron:
     def __init__(self, weights, bias):
         self.weights = weights
@@ -8,6 +11,9 @@ class Neuron:
         output = weighted_sum + self.bias
 
         if activation:
-            return 0.5
+            return self._sigmoid(output)
 
         return output
+
+    def _sigmoid(self, value):
+        return 1.0 / (1.0 + math.exp(-value))

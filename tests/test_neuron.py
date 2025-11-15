@@ -28,6 +28,30 @@ class TestNeuron(unittest.TestCase):
         expected_output = 1.0 / (1.0 + math.exp(-0.0))
         self.assertAlmostEqual(output, expected_output)
 
+    def test_sigmoid_with_positive_input(self):
+        weights = [1.0, 1.0]
+        bias = 0.0
+        neuron = Neuron(weights, bias)
+
+        inputs = [1.0, 1.0]
+
+        output = neuron.forward(inputs, activation=True)
+
+        expected_output = 1.0 / (1.0 + math.exp(-2.0))
+        self.assertAlmostEqual(output, expected_output)
+
+    def test_sigmoid_with_negative_input(self):
+        weights = [1.0, 1.0]
+        bias = -3.0
+        neuron = Neuron(weights, bias)
+
+        inputs = [0.5, 0.5]
+
+        output = neuron.forward(inputs, activation=True)
+
+        expected_output = 1.0 / (1.0 + math.exp(-(-2.0)))
+        self.assertAlmostEqual(output, expected_output)
+
 
 if __name__ == '__main__':
     unittest.main()
