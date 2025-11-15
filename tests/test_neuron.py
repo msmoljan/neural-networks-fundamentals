@@ -110,6 +110,24 @@ class TestNeuron(unittest.TestCase):
         self.assertAlmostEqual(weight_gradients[1], expected_weight_gradients[1], places=5)
         self.assertAlmostEqual(bias_gradient, expected_bias_gradient, places=5)
 
+    def test_update_weights(self):
+        weights = [0.5, 0.3]
+        bias = 0.1
+        neuron = Neuron(weights, bias)
+
+        weight_gradients = [0.2, -0.1]
+        bias_gradient = 0.15
+        learning_rate = 0.1
+
+        neuron.update_weights(weight_gradients, bias_gradient, learning_rate)
+
+        expected_weights = [0.5 - 0.1 * 0.2, 0.3 - 0.1 * (-0.1)]
+        expected_bias = 0.1 - 0.1 * 0.15
+
+        self.assertAlmostEqual(neuron.weights[0], expected_weights[0])
+        self.assertAlmostEqual(neuron.weights[1], expected_weights[1])
+        self.assertAlmostEqual(neuron.bias, expected_bias)
+
 
 if __name__ == '__main__':
     unittest.main()
